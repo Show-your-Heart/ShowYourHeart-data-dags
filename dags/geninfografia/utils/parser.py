@@ -14,12 +14,12 @@ class Parser:
 
     int_properties_short = ["ind3d", "ind3h", "ind3a", "ind20d",
                       "ind97", "q1203", "q1201", "q1405",
-                      "q1406", "q1413", "ind254","ind1d", "ind1h", "ind1a",
-
+                      "q1406", "q1413", "ind254", "ind6",
+                      "ind7", "ind67agru", "ind1d", "ind1h", "ind1a",
                       "ind1agrupado", "ind1agrupadod", "ind1agrupadoh", "ind1agrupadoa",
                       "ind118", "q1203", "q1201", "ind254A"]
 
-    float_properties = [ "ind6", "ind7", "ind67agru"]
+    float_properties = []
 
     boolean_properties = ["ind58", "ind62", "q4104a", "q4104b", "q4104c",
                           "q4104d", "q5305a", "q5305b", "q5305c",
