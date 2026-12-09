@@ -424,7 +424,7 @@ def main():
             get_table_column_agg("cecj-159", "cecj-ventas-totales", df_answers)
             + (
                 get_table_row_agg("cecj-106", "cecj-cafe", df_answers)
-                + get_table_row_agg("cecj-106", "cecj-cacao-derivados", df_answers)
+                + get_table_row_agg("cecj-106", "cecj-cacao", df_answers)
                 + get_table_row_agg("cecj-106", "cecj-azucar-dulces", df_answers)
                 + get_table_row_agg("cecj-106", "cecj-te-infusiones", df_answers)
                 + get_table_row_agg("cecj-106", "cecj-otros-alimentacion", df_answers)
@@ -436,7 +436,7 @@ def main():
             + get_table_row_agg("cecj-106", "cecj-textil", df_answers)
             - get_table_column_agg("cecj-172", "cecj-fairtrade", df_answers)
         ),
-        get_table_cell_agg("cecj-177", "cecj-otros", "cecj-ventas-totales", df_answers),
+        get_table_column_agg("cecj-177", "cecj-ventas-totales", df_answers),
     ]
 
     # Print aggregated value
@@ -497,6 +497,12 @@ def main():
         "Otros Alimentación",
         "Textil",
         "Juguetes y otros",
+        "Complementos",
+        "Bisutería",
+        "Juguetes",
+        "Decoración",
+        "Otros (artesanía)",
+        "Muebles",
         "Cosmética",
     ]
 
@@ -530,13 +536,13 @@ def main():
             + get_table_row_agg("cecj-106", "cecj-azucar-dulces", df_answers)
             - (
                 get_table_cell_agg(
-                    "cecj-163", "cecj-azucar", "cecj-ventas-totales", df_answers
+                    "cecj-163", "cecj-azucar", "cecj-fairtrade", df_answers
                 )
                 + get_table_cell_agg(
-                    "cecj-163", "cecj-mermelada-miel", "cecj-ventas-totales", df_answers
+                    "cecj-163", "cecj-mermelada-miel", "cecj-fairtrade", df_answers
                 )
                 + get_table_cell_agg(
-                    "cecj-163", "cecj-galletas", "cecj-ventas-totales", df_answers
+                    "cecj-163", "cecj-galletas", "cecj-fairtrade", df_answers
                 )
             )
         ),
@@ -565,16 +571,16 @@ def main():
             + get_table_row_agg("cecj-106", "cecj-otros-alimentacion", df_answers)
             - (
                 get_table_cell_agg(
-                    "cecj-163", "cecj-alcohol", "cecj-ventas-totales", df_answers
+                    "cecj-163", "cecj-alcohol", "cecj-fairtrade", df_answers
                 )
                 + get_table_cell_agg(
-                    "cecj-163", "cecj-no-alcohol", "cecj-ventas-totales", df_answers
+                    "cecj-163", "cecj-no-alcohol", "cecj-fairtrade", df_answers
                 )
                 + get_table_cell_agg(
-                    "cecj-163", "cecj-cereales", "cecj-ventas-totales", df_answers
+                    "cecj-163", "cecj-cereales", "cecj-fairtrade", df_answers
                 )
                 + get_table_cell_agg(
-                    "cecj-163", "cecj-otros", "cecj-ventas-totales", df_answers
+                    "cecj-163", "cecj-otros", "cecj-fairtrade", df_answers
                 )
             )
         ),
@@ -588,10 +594,10 @@ def main():
             + get_table_row_agg("cecj-106", "cecj-textil", df_answers)
             - (
                 get_table_cell_agg(
-                    "cecj-172", "cecj-textil-ropa", "cecj-ventas-totales", df_answers
+                    "cecj-172", "cecj-textil-ropa", "cecj-fairtrade", df_answers
                 )
                 + get_table_cell_agg(
-                    "cecj-172", "cecj-textil-hogar", "cecj-ventas-totales", df_answers
+                    "cecj-172", "cecj-textil-hogar", "cecj-fairtrade", df_answers
                 )
             )
         ),
@@ -617,6 +623,22 @@ def main():
             + get_table_cell_agg(
                 "cecj-177", "cecj-muebles", "cecj-ventas-totales", df_answers
             )
+        ),
+        get_table_cell_agg(
+            "cecj-168", "cecj-complementos", "cecj-ventas-totales", df_answers
+        ),
+        get_table_cell_agg(
+            "cecj-168", "cecj-bisuteria", "cecj-ventas-totales", df_answers
+        ),
+        get_table_cell_agg(
+            "cecj-168", "cecj-juegos-juguetes", "cecj-ventas-totales", df_answers
+        ),
+        get_table_cell_agg(
+            "cecj-168", "cecj-decoracion", "cecj-ventas-totales", df_answers
+        ),
+        get_table_cell_agg("cecj-168", "cecj-otros", "cecj-ventas-totales", df_answers),
+        get_table_cell_agg(
+            "cecj-177", "cecj-muebles", "cecj-ventas-totales", df_answers
         ),
         get_table_cell_agg(
             "cecj-177", "cecj-cosmetica", "cecj-ventas-totales", df_answers
@@ -726,9 +748,9 @@ def main():
     # Calculated data:
     # otras_distribuidoras_total = cecj-150_cecj-otras-distribuidoreas-importadoras_total + cecj-151_cecj-otras-distribuidoreas-importadoras_total
     otras_distribuidoras_total = get_table_row_agg(
-        "cecj-150", "cecj-otras-distribuidoreas-importadoras", df_answers
+        "cecj-150", "cecj-otras-distribuidoras-importadoras", df_answers
     ) + get_table_row_agg(
-        "cecj-151", "cecj-otras-distribuidoreas-importadoras", df_answers
+        "cecj-151", "cecj-otras-distribuidoras-importadoras", df_answers
     )
 
     # Calculated data:
@@ -740,8 +762,8 @@ def main():
     # Calculated data:
     # otros_minoristas_total = cecj-150_cecj-otros_minoristas_total + cecj-151_cecj-otros_minoristas_total
     otros_minoristas_total = get_table_row_agg(
-        "cecj-150", "cecj-otros_minoristas", df_answers
-    ) + get_table_row_agg("cecj-151", "cecj-otros_minoristas", df_answers)
+        "cecj-150", "cecj-otros-minoristas", df_answers
+    ) + get_table_row_agg("cecj-151", "cecj-otros-minoristas", df_answers)
 
     cecj_g_7_data = [
         (
@@ -875,6 +897,9 @@ def main():
         "Té e infusiones",
         "Otros alimentación",
         "Textil (ropa, hogar y complementos)",
+        "Textil ropa",
+        "Textil hogar",
+        "Complementos",
         "Artesanías (varias)",
         "Cosmética",
     ]
@@ -913,6 +938,15 @@ def main():
             "cecj-168", "cecj-textil-hogar", "cecj-ventas-totales", df_answers
         )
         + get_table_cell_agg(
+            "cecj-168", "cecj-complementos", "cecj-ventas-totales", df_answers
+        ),
+        get_table_cell_agg(
+            "cecj-168", "cecj-textil-ropa", "cecj-ventas-totales", df_answers
+        ),
+        get_table_cell_agg(
+            "cecj-168", "cecj-textil-hogar", "cecj-ventas-totales", df_answers
+        ),
+        get_table_cell_agg(
             "cecj-168", "cecj-complementos", "cecj-ventas-totales", df_answers
         ),
         get_table_cell_agg(
@@ -1128,6 +1162,92 @@ def main():
                 {year}, 
                 '{key}',
                 {value}
+            );
+            commit;
+        """
+        executequery(query, db_conn)
+
+    print("-----------------------------")
+
+    # -------------- #
+    #  Otros ventas  # Otros datos calculados para ventas
+    # -------------- #
+    #
+    # Tabla: comerciojusto.sales
+
+    print("------------------------------")
+    print("------------[Sales extra]-----------")
+
+    cecj_other_sales_labels = [
+        "Total productos CJ",
+        "Total ingresos por comercialización mayorista",
+        "Total venta en España",
+        "Total ventas",
+    ]
+    cecj_other_sales_data = [
+        get_agg("cecj-143", df_answers),
+        get_agg("cecj-148", df_answers),
+        get_agg("cecj-155", df_answers),
+        get_agg("cecj-196", df_answers),
+    ]
+
+    for i in range(len(cecj_other_sales_data)):
+        query = f"""
+            INSERT INTO comerciojusto.sales
+            (year, type, sales, amount) 
+            VALUES 
+            (
+                {year},
+                'EXTRA', 
+                '{cecj_other_sales_labels[i]}',
+                {cecj_other_sales_data[i]}
+            );
+            commit;
+        """
+        executequery(query, db_conn)
+
+    print("-----------------------------")
+
+    # ------- #
+    #  Otros  # Otros datos calculados
+    # ------- #
+    # Descripción: Datos extra.
+    #
+    # Tabla: comerciojusto.other
+
+    print("------------------------------")
+    print("------------[Other]-----------")
+
+    cecj_other_labels = [
+        "Puntos de venta",
+        "Tiendas",
+        "Ventas de tiendas y puntos de venta de CJ",
+        "Ventas de productos no de CJ con otras certificaciones",
+        "Ventas de productos no de CJ con certificacion Sello Ecológico UE",
+    ]
+    cecj_other_data = [
+        get_table_column_agg("cecj-29", "cecj-num-puntos-venta", df_answers),
+        get_table_column_agg("cecj-29", "cecj-num-tiendas", df_answers),
+        get_table_row_agg("cecj-150", "cecj-tiendas-organizaciones-cj", df_answers)
+        + get_table_row_agg(
+            "cecj-151",
+            "cecj-tiendas-organizaciones-cj",
+            df_answers,
+        )
+        + get_table_total_agg("cecj-187", df_answers),
+        get_table_total_agg("cecj-191", df_answers),
+        get_table_column_agg("cecj-191", "cecj-sello-ecologuco-ue", df_answers),
+    ]
+
+    for i in range(len(cecj_other_data)):
+        query = f"""
+            INSERT INTO comerciojusto.other
+            (year, label, data) 
+            VALUES 
+            (
+                {year}, 
+                '{cecj_other_labels[i]}',
+                {cecj_other_data[i]}
             );
             commit;
         """
