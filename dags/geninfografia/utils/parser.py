@@ -71,6 +71,7 @@ class Parser:
             territories[row["Código"]] = {}
             territories[row["Código"]]["logo_reas"] = row["Logo 1 reas"]
             territories[row["Código"]]["logo_mercado"] = row["Logo 2 mercado"]
+            territories[row["Código"]]["logo_reas_red"] = row["Logo 3 general reas red"]
             territories[row["Código"]]["web"] = row["web territorio"]
             territories[row["Código"]]["email"] = row["email"]
 
